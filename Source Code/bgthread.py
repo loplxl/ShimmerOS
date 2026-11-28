@@ -17,6 +17,9 @@ async def thread_func(self):
     else:
         critical_update = await utils.update_is_important(print)
         print(f"critical_update: {critical_update}")
+        if critical_update == 3:
+            print("Failed to get criticals info, please check console output")
+            return
         if critical_update:
             self.sb.updateButton.configure(
                 fg_color="#DC2626",

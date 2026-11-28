@@ -130,6 +130,9 @@ class newGUI(ctk.CTk):
         if update_available == 2:
             log("Please connect to the internet to check for updates.")
             return
+        elif update_available == 3:
+            log("Unknown error occured, please check console output")
+            return
         if not update_available:
             log("All up to date!")
             return

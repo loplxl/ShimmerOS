@@ -32,10 +32,10 @@ async def check_update_available(self, log_func):
                 status[1] = jsonresp2["updated_at"]
     except aiohttp.client_exceptions.ClientConnectorDNSError as e:
         log_func(f"{type(e).__name__} -> Assuming offline")
-        return 2
+        return 2 # 2 indicates offline
     except Exception as e:
         log_func(f"Failed to get version info.\n{e}, {type(e).__name__}")
-        return
+        return 3 # 3 indicates unknown error
     log_func(f"Current version update time: {status[0]}")
     log_func(f"Latest version update time: {status[1]}")
     current = dt.fromisoformat(status[0].replace("Z", "+00:00"))
@@ -50,7 +50,7 @@ async def update_is_important(log_func):
                 criticals = await resp.json(content_type=None)
     except Exception as e:
         log_func(f"Failed to get criticals info.\n{e}")
-        return
+        return 3 # 3 indicates unknown error
     # break when first matching a safe boundary, save time
     for critical in criticals:
         versions_safe = critical["versions_safe"]
