@@ -1,9 +1,66 @@
+from version_parsing.Version import Version
+global version
+version = Version("1.7.1.3")
+global criticals_url
+criticals_url = "https://raw.githubusercontent.com/loplxl/ShimmerOS/refs/heads/main/criticals.json"
+
+def debug_enabled():
+    global version
+    version = Version("1.0.0")
+
 from os import path, listdir, kill, getenv
 import sys
 import subprocess
 from pathlib import Path
+import aiohttp
+from datetime import datetime as dt
 global is_linux
 is_linux = None
+
+async def check_update_available(self, log_func):
+    log_func(f"Checking if an update is available. Current version is {version}")
+    status = [0,0]
+    try:
+        async with aiohttp.ClientSession(max_field_size = 65536) as session:
+            async with session.get("https://api.github.com/repos/loplxl/ShimmerOS/releases/tags/" + version.__str__()) as resp:
+                resp.raise_for_status()
+                jsonresp = await resp.json()
+                status[0] = jsonresp["updated_at"]
+            async with session.get("https://api.github.com/repos/loplxl/ShimmerOS/releases/latest") as resp2:
+                resp2.raise_for_status()
+                jsonresp2 = await resp2.json()
+                status[1] = jsonresp2["updated_at"]
+    except aiohttp.client_exceptions.ClientConnectorDNSError as e:
+        log_func(f"{type(e).__name__} -> Assuming offline")
+        return 2
+    except Exception as e:
+        log_func(f"Failed to get version info.\n{e}, {type(e).__name__}")
+        return
+    log_func(f"Current version update time: {status[0]}")
+    log_func(f"Latest version update time: {status[1]}")
+    current = dt.fromisoformat(status[0].replace("Z", "+00:00"))
+    latest  = dt.fromisoformat(status[1].replace("Z", "+00:00"))
+    return latest > current
+
+async def update_is_important(log_func):
+    try:
+        async with aiohttp.ClientSession(max_field_size = 65536) as session:
+            async with session.get(criticals_url) as resp:
+                resp.raise_for_status()
+                criticals = await resp.json(content_type=None)
+    except Exception as e:
+        log_func(f"Failed to get criticals info.\n{e}")
+        return
+    # break when first matching a safe boundary, save time
+    for critical in criticals:
+        versions_safe = critical["versions_safe"]
+        if version.satisfies(versions_safe):
+            break
+        versions_affected = critical["versions_affected"]
+        if version.satisfies(versions_affected):
+            return True
+    return False
+
 def os_is_linux():
     if is_linux == None:
         platform = sys.platform

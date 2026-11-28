@@ -9,7 +9,8 @@ import threading
 import json
 import utils
 is_linux = utils.os_is_linux()
-import wmi
+if not is_linux:
+    import wmi
 global gpumans
 global cpumans
 mans = [threading.Event(),threading.Event()]

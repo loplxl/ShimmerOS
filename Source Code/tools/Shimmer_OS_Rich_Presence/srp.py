@@ -37,7 +37,6 @@ def on_close(self):
     self.SRPtoplevel.destroy()
 
 def apply(self):
-    default(self, None)
     createnewtl = False
     try:
         if not self.SRPtoplevel.winfo_exists():
@@ -47,6 +46,13 @@ def apply(self):
     if createnewtl:
         print("Creating new SRPtoplevel")
         self.SRPtoplevel = ctk.CTkToplevel(self, fg_color="#201d26")
+        def char_limit(limit):
+            return (
+                self.SRPtoplevel.register(
+                    lambda proposed: len(proposed) <= limit
+                ),
+                "%P"
+            )
         self.SRPtoplevel.protocol("WM_DELETE_WINDOW", lambda: on_close(self))
         self.SRPtoplevel.geometry("550x300")
         self.SRPtoplevel.title("Customise Shimmer OS Rich Presence")
@@ -68,23 +74,23 @@ def apply(self):
 
         detailsFrame = ctk.CTkFrame(self.srpVarFrame, fg_color="transparent")
         detailsLabel = ctk.CTkLabel(detailsFrame, text="First line of presence")
-        detailsEntry = ctk.CTkEntry(detailsFrame, textvariable=details, justify="center")
+        detailsEntry = ctk.CTkEntry(detailsFrame, textvariable=details, justify="center", validate="key", validatecommand=char_limit(128))
 
         detailsLabel.pack()
         detailsEntry.pack(fill="x")
         detailsFrame.grid(row=0, column=0, sticky="ew", padx=10, pady=(5, 0))
 
-        detailsFrame = ctk.CTkFrame(self.srpVarFrame, fg_color="transparent")
-        detailsLabel = ctk.CTkLabel(detailsFrame, text="Second line of presence")
-        detailsEntry = ctk.CTkEntry(detailsFrame, textvariable=state, justify="center")
+        stateFrame = ctk.CTkFrame(self.srpVarFrame, fg_color="transparent")
+        stateLabel = ctk.CTkLabel(stateFrame, text="Second line of presence")
+        stateEntry = ctk.CTkEntry(stateFrame, textvariable=state, justify="center", validate="key", validatecommand=char_limit(128))
 
-        detailsLabel.pack()
-        detailsEntry.pack(fill="x")
-        detailsFrame.grid(row=1, column=0, sticky="ew", padx=10, pady=(5, 0))
+        stateLabel.pack()
+        stateEntry.pack(fill="x")
+        stateFrame.grid(row=1, column=0, sticky="ew", padx=10, pady=(5, 0))
 
         buttonFrame = ctk.CTkFrame(self.srpVarFrame, fg_color="transparent")
         buttonLabel = ctk.CTkLabel(buttonFrame, text="Button text")
-        buttonEntry = ctk.CTkEntry(buttonFrame, textvariable=button, justify="center")
+        buttonEntry = ctk.CTkEntry(buttonFrame, textvariable=button, justify="center", validate="key", validatecommand=char_limit(32))
 
         buttonLabel.pack()
         buttonEntry.pack(fill="x")
@@ -100,7 +106,7 @@ def apply(self):
             fg_color="#00aa00",
             hover_color="#006600"
         )
-        submitButton.configure(command=lambda: submit(details, state, button, submitButton))
+        submitButton.configure(command=lambda self=self: submit(self, details, state, button, submitButton))
         submitButton.grid(row = 4, column = 0, padx = 10, pady = 8)
 
         self.srpVarFrame.grid_columnconfigure(0, weight=1)
@@ -108,7 +114,11 @@ def apply(self):
     self.SRPtoplevel.attributes("-topmost", True)
     self.SRPtoplevel.after(10, lambda: self.SRPtoplevel.attributes("-topmost", False))
 
-def submit(details, state, button, btn):
+def submit(self, details, state, button, btn):
+    default(self, None)
+    details.set(details.get()[:128])
+    state.set(state.get()[:128])
+    button.set(button.get()[:32])
     json_formatted = {
         "details": details.get(),
         "state": state.get(),

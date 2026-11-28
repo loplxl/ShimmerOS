@@ -3,7 +3,9 @@ from PIL import Image
 from utils import resource_path
 from os import listdir
 from pathlib import Path
-from ctypes import windll
+import utils
+if not utils.is_linux:
+    from ctypes import windll
 class customizePage(ctk.CTkFrame):
     def selectWallpaper(self,wallpaperLabel):
         self.assurance_label.configure(text="Setting new wallpaper...")

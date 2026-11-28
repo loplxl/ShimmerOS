@@ -1,24 +1,39 @@
 #!/usr/bin/env python3
-version = "1.7.1.2"
+import utils
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--debug", action="store_true")
+
+args = parser.parse_args()
+
+if args.debug:
+    utils.debug_enabled()
+
+from version_parsing.Version import Version
+from utils import version
+from bgthread import start_bgthread
+
+
 import ctypes
 import sys
-import utils
 is_linux = utils.os_is_linux()
 admin = False
 #thanks to chr for helping me test this <3 (i planned to make this for like a month)
-try:
-    if not ctypes.windll.shell32.IsUserAnAdmin():
-        print("requesting admin permissions")
-        success =  True if ctypes.windll.shell32.ShellExecuteW(None,"runas",sys.executable," ".join(sys.argv),None,1) > 32 else False
-        if success:
-            sys.exit()
+if not is_linux:
+    try:
+        if not ctypes.windll.shell32.IsUserAnAdmin():
+            print("requesting admin permissions")
+            success =  True if ctypes.windll.shell32.ShellExecuteW(None,"runas",sys.executable," ".join(sys.argv),None,1) > 32 else False
+            if success:
+                sys.exit()
+            else:
+                print("failed to rerun as admin @chr help me")
         else:
-            print("failed to rerun as admin @chr help me")
-    else:
-        print("Running with admin privileges!")
-        admin = True
-except Exception as e:
-    print(f"error requesting admin perms {e}")
+            print("Running with admin privileges!")
+            admin = True
+    except Exception as e:
+        print(f"error requesting admin perms {e}")
 
 
 from functools import cache
@@ -33,18 +48,29 @@ from os import listdir,getcwd,mkdir
 from os.path import isdir,join,exists
 from math import ceil
 from time import time
-# if its a linux environment, put the software directory in the cwd, its 99% of the time gonna be me updating
-drive = getcwd()[:2] if not is_linux else getcwd()
-print(f"drive at {drive}")
-SHIMMER_DIR = join(drive,"/Shimmer/")
-SOFTWARE_DIR = join(SHIMMER_DIR,"Software")
-QA_DIR = join(SOFTWARE_DIR,"quickaccess")
-TWEAKS_DIR = join(SOFTWARE_DIR,"Tweaks")
-for path in [SHIMMER_DIR, SOFTWARE_DIR, QA_DIR]:
-    if not exists(path):
-        print(f"Trying to create path {path}...")
-        mkdir(path)
-SETTINGS_DIR = join(SOFTWARE_DIR,"settings.json")
+# if its a linux environment, put the software directory in tmp folder, its 99% of the time gonna be me updating
+if not is_linux:
+    drive = getcwd()[:2]
+    SHIMMER_DIR = join(drive,"/Shimmer/")
+    SOFTWARE_DIR = join(SHIMMER_DIR,"Software")
+    QA_DIR = join(SOFTWARE_DIR,"quickaccess")
+    TWEAKS_DIR = join(SOFTWARE_DIR,"Tweaks")
+    for path in [SHIMMER_DIR, SOFTWARE_DIR, QA_DIR]:
+        if not exists(path):
+            print(f"Trying to create path {path}...")
+            mkdir(path)
+    SETTINGS_DIR = join(SOFTWARE_DIR,"settings.json")
+else:
+    drive = "/tmp/"
+    SHIMMER_DIR = join(drive,"Shimmer/")
+    SOFTWARE_DIR = join(SHIMMER_DIR,"Software")
+    QA_DIR = join(SOFTWARE_DIR,"quickaccess")
+    TWEAKS_DIR = join(SOFTWARE_DIR,"Tweaks")
+    for path in [SHIMMER_DIR, SOFTWARE_DIR, QA_DIR]:
+        if not exists(path):
+            print(f"Trying to create path {path}...")
+            mkdir(path)
+    SETTINGS_DIR = join(SOFTWARE_DIR,"settings.json")
 
 createTweaks = False
 if exists(TWEAKS_DIR):
@@ -99,32 +125,12 @@ class newGUI(ctk.CTk):
             self.processLabel.see("end")
             self.processLabel.configure(state="disabled")
             self.updateTL.update()
-
-        log("Checking if update is required...")
-        log("Current version: " + self.CurrentVersion)
-        status = [0,0]
-        try:
-            async with aiohttp.ClientSession(max_field_size=65536) as session:
-                async with session.get("https://api.github.com/repos/loplxl/ShimmerOS/releases/tags/" + self.CurrentVersion) as resp:
-                    resp.raise_for_status()
-                    jsonresp = await resp.json()
-                    status[0] = jsonresp["updated_at"]
-                async with session.get("https://api.github.com/repos/loplxl/ShimmerOS/releases/latest") as resp2:
-                    resp2.raise_for_status()
-                    global jsonresp2
-                    jsonresp2 = await resp2.json()
-                    status[1] = jsonresp2["updated_at"]
-        except Exception as e:
-            log(f"Failed to get version info.\n{e}")
+        
+        update_available = await utils.check_update_available(self, log)
+        if update_available == 2:
+            log("Please connect to the internet to check for updates.")
             return
-        print(status)
-        log(f"Current version update time: {status[0]}")
-        log(f"Latest version update time: {status[1]}")
-
-        current = datetime.fromisoformat(status[0].replace("Z", "+00:00"))
-        latest  = datetime.fromisoformat(status[1].replace("Z", "+00:00"))
-
-        if latest <= current:
+        if not update_available:
             log("All up to date!")
             return
         log("Outdated Shimmer, updating...")
@@ -231,7 +237,6 @@ class newGUI(ctk.CTk):
         from pages.sidebar import sidebar
         global homePage
         from pages.homePage import homePage
-        self.CurrentVersion = version
         self.dirs = "loading"
         self.drive = drive
         print(f"Running from drive {self.drive}")
@@ -270,6 +275,7 @@ class newGUI(ctk.CTk):
         self.cachedFrames["home"] = self.main_area.page
         self.sb = sidebar(master=self,createTweaks=createTweaks)
         self.sb.grid(row=0,column=0,sticky="ns")
+        start_bgthread(self)
         self.attributes("-topmost", True)
         self.after(10,lambda: self.attributes("-topmost", False))
     

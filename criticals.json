@@ -1,0 +1,7 @@
+[
+    {
+        "versions_safe": ">=1.7.1.2",
+        "versions_affected": "==1.7.1.1",
+        "description": "Options sidebar option does not show up and downloads do not work due to file path resolving to C:Shimmer instead of C:/Shimmer"
+    }
+]

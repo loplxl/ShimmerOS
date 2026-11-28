@@ -48,9 +48,9 @@ class sidebar(ctk.CTkFrame):
         aboutButton = ctk.CTkButton(self, text="About", command=master.aboutPage_init, fg_color="#1f1c25", hover_color="#23202b", font=ctk.CTkFont(size=24),height=btnheight)
         
         logsButton = ctk.CTkButton(self, text="View current logs", command=lambda: threading.Thread(target=asyncio.run(master.showlogs()),daemon=True).start(), fg_color="#1f1c25", hover_color="#23202b", font=ctk.CTkFont(size=20),height=btnheight)
-        updateButton = ctk.CTkButton(self, text="Check for updates", command=lambda: threading.Thread(target=asyncio.run(master.AutoUpdater()),daemon=True).start(), fg_color="#1f1c25", hover_color="#23202b", font=ctk.CTkFont(size=20),height=btnheight)
+        self.updateButton = ctk.CTkButton(self, text="Check for updates", command=lambda: threading.Thread(target=asyncio.run(master.AutoUpdater()),daemon=True).start(), fg_color="#1f1c25", hover_color="#23202b", font=ctk.CTkFont(size=20),height=btnheight)
         
-        for btn in [homeButton,downloadsButton,toolsButton,quickaccessButton,customizeButton,aboutButton,logsButton,updateButton]:
+        for btn in [homeButton,downloadsButton,toolsButton,quickaccessButton,customizeButton,aboutButton,logsButton,self.updateButton]:
             master.shrink(btn,width-10,24)
         
         homeButton.pack(side="top", anchor="n", padx=5, pady=3, fill='x')
@@ -63,5 +63,5 @@ class sidebar(ctk.CTkFrame):
         quickaccessButton.pack(side="top", anchor="n", padx=5, pady=3, fill='x')
         customizeButton.pack(side="top", anchor="n", padx=5, pady=3, fill='x')
         aboutButton.pack(side="top", anchor="n", padx=5, pady=3, fill='x')
-        updateButton.pack(side="bottom", anchor="s", padx=5, pady=3, fill='x')
+        self.updateButton.pack(side="bottom", anchor="s", padx=5, pady=3, fill='x')
         logsButton.pack(side="bottom", anchor="s", padx=5, pady=(3,6), fill='x')

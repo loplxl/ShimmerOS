@@ -1,13 +1,13 @@
 import customtkinter as ctk
 from PIL import Image
-from utils import resource_path
+import utils
 from webbrowser import open as openLink
 class aboutPage(ctk.CTkFrame):
     def __init__(self, master):
         sf = master.width/1250
         super().__init__(master=master.main_area, fg_color="transparent")
         self.aboutPage_image = ctk.CTkLabel(self,image=ctk.CTkImage(
-                dark_image=Image.open(resource_path("assets\\about.png")),
+                dark_image=Image.open(utils.resource_path("assets\\about.png")),
                 size=(sf*900,sf*315)),text="")
         self.aboutPage_image.pack(side="top", pady=(20,0))
 
@@ -27,6 +27,19 @@ class aboutPage(ctk.CTkFrame):
         self.GHLinkLabel.bind("<Enter>", lambda e: e.widget.master.configure(text_color="#5555aa"))
         self.GHLinkLabel.bind("<Leave>", lambda e: e.widget.master.configure(text_color="#5555ff"))
         self.GHLinkLabel.bind("<Button-1>", lambda e: openLink("https://github.com/loplxl/ShimmerOS"))
+
+
+        self.GHNameLabel2 = ctk.CTkLabel(self.OSOGHFrame, text="Playbook:", font=ctk.CTkFont(size=16))
+        self.GHLinkLabel2 = ctk.CTkLabel(self.OSOGHFrame, text="https://github.com/u-chr/ShimmerOS",
+            font=ctk.CTkFont(size=16), cursor="hand2", text_color="#5555ff")
+
+        self.GHNameLabel2.pack(side="left", padx=(50,10))
+        self.GHLinkLabel2.pack(side="left")
+
+        self.GHLinkLabel2.bind("<Enter>", lambda e: e.widget.master.configure(text_color="#5555aa"))
+        self.GHLinkLabel2.bind("<Leave>", lambda e: e.widget.master.configure(text_color="#5555ff"))
+        self.GHLinkLabel2.bind("<Button-1>", lambda e: openLink("https://github.com/u-chr/ShimmerOS"))
+
         self.OSOGHFrame.pack(side="top", pady=(8,0))
 
 
@@ -59,5 +72,5 @@ class aboutPage(ctk.CTkFrame):
         self.creditsLabel2 = ctk.CTkLabel(self, text="Dexy for making some epic wallpapers!", font=ctk.CTkFont(size=16))
         self.creditsLabel2.pack(side="top", pady=(2,0))
 
-        self.versionLabel = ctk.CTkLabel(self, text=f"Version: {self.master.master.CurrentVersion}", font=ctk.CTkFont(size=16))
+        self.versionLabel = ctk.CTkLabel(self, text=f"Version: {utils.version.__str__()}", font=ctk.CTkFont(size=16))
         self.versionLabel.pack(side="bottom", pady=(2,10))
