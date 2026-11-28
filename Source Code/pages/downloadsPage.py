@@ -135,6 +135,7 @@ import importlib
 import ssl
 from time import sleep
 from utils import resource_path
+from pathlib import Path
 ssl_ctx = ssl.create_default_context(cafile=resource_path("dependencies\\cacert.pem"))
 
 class downloadsPage(ctk.CTkFrame):
@@ -163,6 +164,7 @@ class downloadsPage(ctk.CTkFrame):
 
         async def async_download(url,path,progressbar):
             print(f"attempting to download from {url} to {path}")
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
             lastUpdateFrac = 0
             async def write(f,chunk):
                 nonlocal lastUpdateFrac

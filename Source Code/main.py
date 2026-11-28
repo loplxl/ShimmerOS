@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-version = "1.7.1.1"
+version = "1.7.1.2"
 import ctypes
 import sys
-is_linux = False
+import utils
+is_linux = utils.os_is_linux()
 admin = False
 #thanks to chr for helping me test this <3 (i planned to make this for like a month)
 try:
@@ -16,13 +17,6 @@ try:
     else:
         print("Running with admin privileges!")
         admin = True
-except AttributeError as e:
-    linux_error = "module 'ctypes' has no attribute 'windll'"
-    if linux_error == e.__str__():
-        print("Detected Linux environment.")
-        is_linux = True
-        from utils import linux_detected
-        linux_detected()
 except Exception as e:
     print(f"error requesting admin perms {e}")
 
@@ -39,10 +33,10 @@ from os import listdir,getcwd,mkdir
 from os.path import isdir,join,exists
 from math import ceil
 from time import time
-print(getcwd())
 # if its a linux environment, put the software directory in the cwd, its 99% of the time gonna be me updating
 drive = getcwd()[:2] if not is_linux else getcwd()
-SHIMMER_DIR = join(drive,"Shimmer/")
+print(f"drive at {drive}")
+SHIMMER_DIR = join(drive,"/Shimmer/")
 SOFTWARE_DIR = join(SHIMMER_DIR,"Software")
 QA_DIR = join(SOFTWARE_DIR,"quickaccess")
 TWEAKS_DIR = join(SOFTWARE_DIR,"Tweaks")
@@ -55,7 +49,8 @@ SETTINGS_DIR = join(SOFTWARE_DIR,"settings.json")
 createTweaks = False
 if exists(TWEAKS_DIR):
     createTweaks = True
-
+else:
+    print(f"{TWEAKS_DIR} doesn't exist so the tweaks menu option will not be created")
 class newGUI(ctk.CTk):
     def closeAutoUpdater(self):
         print("close auto updater")

@@ -1,9 +1,0 @@
-2026-11-27 17:46:56,137 - failed to run as admin, ask chr in shimmer discord for help
-2026-11-27 17:46:56,172 - 0 errors in settings file.
-2026-11-27 17:46:56,173 - Loaded settings:
-{'install_driver_on_complete': 1, 'delete_driver_files_after_debloat': 1, 'peak_os_mode': 0}
-2026-11-27 17:46:56,212 - Detected CPUs: ['intel', 'intel', 'intel', 'intel', 'intel', 'intel', 'intel', 'intel']
-2026-11-27 17:46:56,213 - Running from drive /home/lop/Documents/shimmeros/Source Code
-2026-11-27 17:46:56,213 - Allowing 1250x735
-2026-11-27 17:46:56,229 - resolving path for assets\options.png
-2026-11-27 17:46:56,229 - False

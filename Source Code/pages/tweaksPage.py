@@ -7,12 +7,9 @@ from pages.checklist import ChecklistTL
 from time import sleep
 import threading
 import json
-is_linux = False
-try:
-    import wmi
-except ModuleNotFoundError:
-    # non-windows OS
-    is_linux = True
+import utils
+is_linux = utils.os_is_linux()
+import wmi
 global gpumans
 global cpumans
 mans = [threading.Event(),threading.Event()]
@@ -190,7 +187,7 @@ class tweaksPage(ctk.CTkFrame):
 
         self.depends = {}
         self.name_to_switch = {}
-
+        print(f"Searching {master.dirs} for tweaks...")
         for directory in master.dirs:
             name = directory.replace("_"," ")
             filesdir = join(bpath,directory)

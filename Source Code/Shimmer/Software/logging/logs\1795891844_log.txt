@@ -1,0 +1,15 @@
+2026-11-28 18:50:44,319 - successfully running as admin! :D
+2026-11-28 18:50:44,321 - 0 errors in settings file.
+2026-11-28 18:50:44,321 - Loaded settings:
+{'install_driver_on_complete': 1, 'delete_driver_files_after_debloat': 1, 'peak_os_mode': 0}
+2026-11-28 18:50:44,339 - Running from drive /home/lop/Documents/shimmeros/Source Code
+2026-11-28 18:50:44,339 - Allowing 1250x735
+2026-11-28 18:50:44,339 - Detected CPUs: ['intel']
+2026-11-28 18:50:44,448 - sidebar buttons allowed 45px height
+2026-11-28 18:50:44,610 - Detected GPUs: ['intel', 'nvidia']
+2026-11-28 18:51:02,314 - initialising downloads
+2026-11-28 18:51:02,371 - allowing download width of 232
+2026-11-28 18:51:04,043 - 1.7447181 seconds to load downloads page
+2026-11-28 18:51:06,615 - attempting to download from https://github.com/spddl/GoInterruptPolicy/releases/latest/download/GoInterruptPolicy.exe to /h\Shimmer\Software\quickaccess\GoInterruptPolicy.exe
+2026-11-28 18:51:07,529 - Error during download: [Errno 13] Permission denied: '/h\\Shimmer\\Software\\quickaccess\\GoInterruptPolicy.exe'
+2026-11-28 18:51:10,550 - attempting to resummon quickaccess.goip

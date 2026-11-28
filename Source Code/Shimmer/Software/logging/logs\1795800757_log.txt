@@ -1,2 +1,0 @@
-2026-11-27 17:32:37,457 - failed to run as admin, ask chr in shimmer discord for help
-2026-11-27 17:32:37,489 - 1234

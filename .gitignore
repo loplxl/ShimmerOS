@@ -3,5 +3,6 @@ Source\ Code/dist/
 __pycache__/
 *.spec
 Source\ Code/quickaccess/
+Source\ Code/.venv/
 .vscode/
 .git/
