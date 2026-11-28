@@ -1,0 +1,4 @@
+2026-11-27 17:37:38,910 - failed to run as admin, ask chr in shimmer discord for help
+2026-11-27 17:37:38,945 - 0 errors in settings file.
+2026-11-27 17:37:38,946 - Loaded settings:
+{'install_driver_on_complete': 1, 'delete_driver_files_after_debloat': 1, 'peak_os_mode': 0}

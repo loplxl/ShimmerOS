@@ -7,38 +7,98 @@ from pages.checklist import ChecklistTL
 from time import sleep
 import threading
 import json
-import wmi
+is_linux = False
+try:
+    import wmi
+except ModuleNotFoundError:
+    # non-windows OS
+    is_linux = True
 global gpumans
 global cpumans
 mans = [threading.Event(),threading.Event()]
-import pythoncom
+if not is_linux:
+    import pythoncom
+    def getGPUMans(self):
+        pythoncom.CoInitialize()
+        global gpumans
+        c = wmi.WMI()
+        self.GPUMans = []
+        for gpu in c.Win32_VideoController():
+            name = gpu.Name.lower()
+            for t in types:
+                if t in name:
+                    self.GPUMans.append(t)
+        print(f"Detected GPUs: {self.GPUMans}")
+        mans[0].set()
+        pythoncom.CoUninitialize()
+    def getCPUMans(self):
+        pythoncom.CoInitialize()
+        global cpumans
+        c = wmi.WMI()
+        self.CPUMans = []
+        for cpu in c.Win32_Processor():
+            name = cpu.Name.lower()
+            for t in types:
+                if t in name:
+                    self.CPUMans.append(t)
+        print(f"Detected CPUs: {self.CPUMans}")
+        mans[1].set()
+        pythoncom.CoUninitialize()
+else:
+    import subprocess
+    import psutil
+
+    def getGPUMans(self):
+        global gpumans
+
+        self.GPUMans = []
+
+        try:
+            output = subprocess.check_output(
+                ["lspci"],
+                text=True
+            ).lower()
+
+            for line in output.splitlines():
+                if "vga compatible controller" in line or \
+                "3d controller" in line or \
+                "display controller" in line:
+
+                    for t in types:
+                        if t.lower() in line:
+                            self.GPUMans.append(t)
+
+        except Exception as e:
+            print(f"GPU detection error: {e}")
+
+        print(f"Detected GPUs: {self.GPUMans}")
+        mans[0].set()
+
+
+    def getCPUMans(self):
+        global cpumans
+
+        self.CPUMans = set()
+
+        try:
+            with open("/proc/cpuinfo", "r") as f:
+                for line in f:
+                    if line.lower().startswith("model name"):
+                        name = line.split(":", 1)[1].strip().lower()
+
+                        for t in types:
+                            if t.lower() in name:
+                                self.CPUMans.add(t)
+
+            self.CPUMans = list(self.CPUMans)
+
+        except Exception as e:
+            print(f"CPU detection error: {e}")
+
+        print(f"Detected CPUs: {self.CPUMans}")
+        mans[1].set()
 types = ["intel","nvidia","amd"]
-def getGPUMans(self):
-    pythoncom.CoInitialize()
-    global gpumans
-    c = wmi.WMI()
-    self.GPUMans = []
-    for gpu in c.Win32_VideoController():
-        name = gpu.Name.lower()
-        for t in types:
-            if t in name:
-                self.GPUMans.append(t)
-    print(f"Detected GPUs: {self.GPUMans}")
-    mans[0].set()
-    pythoncom.CoUninitialize()
-def getCPUMans(self):
-    pythoncom.CoInitialize()
-    global cpumans
-    c = wmi.WMI()
-    self.CPUMans = []
-    for cpu in c.Win32_Processor():
-        name = cpu.Name.lower()
-        for t in types:
-            if t in name:
-                self.CPUMans.append(t)
-    print(f"Detected CPUs: {self.CPUMans}")
-    mans[1].set()
-    pythoncom.CoUninitialize()
+
 
 class tweaksPage(ctk.CTkFrame):
     helpTLs = {}
@@ -130,7 +190,7 @@ class tweaksPage(ctk.CTkFrame):
 
         self.depends = {}
         self.name_to_switch = {}
-        
+
         for directory in master.dirs:
             name = directory.replace("_"," ")
             filesdir = join(bpath,directory)
@@ -190,6 +250,9 @@ class tweaksPage(ctk.CTkFrame):
             else:
                 localFrame.errorLabel = ctk.CTkLabel(localFrame, text=file)
                 localFrame.errorLabel.pack(side="right",padx=8)
+            
+
+
             localFrame.grid(row=r, column=0, sticky="nsew", padx=3, pady=6)
             descFrame = ctk.CTkFrame(self.dirbar)
             descLabel = ctk.CTkLabel(descFrame,text=description,wraplength=max(1,round((master.width/1250*1030)/2)-75))

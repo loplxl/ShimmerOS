@@ -1,5 +1,5 @@
 {
-    "description":"Automatically apply and benchmark multiple timer\nresolution values to find the one best for your hardware.\nFor accurate readings, close all other open applications.",
+    "description":"Automatically apply and benchmark multiple timer\nresolution values to find the one best for your hardware.\nFor accurate readings, close all other open applications.\nNOTE: Do NOT apply Timer Resolution unless the\napplication(s) you use do not set it themselves.",
     "descriptionsize": 18,
     "titlesize": 36,
     "toolname": "Auto_Timer_Resolution.autotimerres",

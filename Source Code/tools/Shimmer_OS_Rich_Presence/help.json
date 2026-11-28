@@ -1,0 +1,9 @@
+{
+    "description":"Shimmer started free and will always be free.\n\nThe only support we accept is if you display a presence on\nyour Discord profile to help more people find out about Shimmer.\nYou can customise the text to your liking.\n\nThis is a great way for you to support the project for free.",
+    "descriptionsize": 18,
+    "titlesize": 36,
+    "toolname": "Shimmer_OS_Rich_Presence.srp",
+    "defaultExists": "yes",
+    "btnNames": ["Enable", "Disable"],
+    "image": "rich_presence.png"
+}

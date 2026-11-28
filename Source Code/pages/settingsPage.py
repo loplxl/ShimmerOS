@@ -1,8 +1,6 @@
 from os.path import exists,join
 from os import getcwd
 import json
-SOFTWARE_DIR = join(getcwd()[2:],"/Shimmer","Software")
-SETTINGS_DIR = join(SOFTWARE_DIR,"settings.json")
 import customtkinter as ctk
 available = ["install_driver_on_complete",
              "delete_driver_files_after_debloat",
@@ -19,19 +17,20 @@ def verifysettings(settings):
 
 
 class settingsPage(ctk.CTkFrame):
-    def setupSettings(self,gui):
+    def setupSettings(self, gui, SETTINGS_DIR):
+        self.SETTINGS_DIR = SETTINGS_DIR
         self.gui = gui
-        if not exists(SETTINGS_DIR):
-            open(SETTINGS_DIR,'x').close
+        if not exists(self.SETTINGS_DIR):
+            open(self.SETTINGS_DIR,'x').close
             self.gui.settings = {
                 "install_driver_on_complete": 1,
                 "delete_driver_files_after_debloat": 1,
                 "peak_os_mode": 0
             }
-            with open(SETTINGS_DIR,'w') as f:
+            with open(self.SETTINGS_DIR,'w') as f:
                 json.dump(self.gui.settings,f,indent=4)
         else:
-            with open(SETTINGS_DIR,'r') as f:
+            with open(self.SETTINGS_DIR,'r') as f:
                 self.gui.settings = json.load(f)
         self.gui.settings = verifysettings(self.gui.settings)
         print(f"Loaded settings:\n{self.gui.settings}")
@@ -45,7 +44,7 @@ class settingsPage(ctk.CTkFrame):
                     key[2].select()
                 else:
                     key[2].deselect()
-        with open(SETTINGS_DIR,'w') as f:
+        with open(self.SETTINGS_DIR,'w') as f:
             print("Settings updated.")
             json.dump(self.gui.settings,f,indent=4)
     def __init__(self, master):

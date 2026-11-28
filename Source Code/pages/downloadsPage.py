@@ -3,17 +3,17 @@ downloads = { #category / [name to display,module location,font size]
         ["$xAuto Gpu Affinity","quickaccess.aga",14], #$x means that getURL is a procedure, not a function
         ["Autoruns","quickaccess.autoruns",20],
         ["GoInterruptPolicy","quickaccess.goip",15],
-        ["$xNSudo","quickaccess.nsudo",22],
-        ["Dynamic Timer Resolution","quickaccess.dynamictr",20]
+        ["$xNSudo","quickaccess.nsudo",22]
+        #["Dynamic Timer Resolution","quickaccess.dynamictr",20]
     ],
     "Firefox based browsers": [
-        ["⭐ Tor","firefox.tor",24],
+        ["⭐Librewolf","firefox.librewolf",22],
         ["⭐ Mullvad","firefox.mullvad",22],
-        ["Librewolf","firefox.librewolf",22],
-        ["Mercury","firefox.mercury",22],
-        ["Floorp","firefox.floorp",22],
+        ["⭐ Tor","firefox.tor",24],
         ["Firefox","firefox.firefox",22],
         ["Zen","firefox.zen",24],
+        ["Mercury","firefox.mercury",22],
+        ["Floorp","firefox.floorp",22],
         ["Waterfox","firefox.waterfox",22]
     ],
     "Chromium based browsers": [
@@ -99,18 +99,18 @@ downloads = { #category / [name to display,module location,font size]
     "Hardware Tools": [
         ["⭐ Display Driver\nUninstaller","utility.ddu",14],
         ["⭐ Equilazer APO","utility.eqapo",20],
-        ["SoundSwitch","utility.soundswitch",20],
+        ["⭐ Radeon Software\nSlimmer","utility.rsslimmer",14],
+        ["⭐ NVCleanStall","utility.nvcs",20],
+        ["RawAccel","utility.rawaccel",20],
         ["Voicemeeter Banana","utility.vmbanana",20],
         ["CPU-Z","utility.cpuz",24],
         ["GPU-Z","utility.gpuz",24],
         ["ASRock Timing\nConfigurator","utility.asrocktc",14],
         ["Custom Resolution\nUtility","utility.cru",14],
         ["MoreClockTool","utility.mct",19],
-        ["Radeon Software\nSlimmer","utility.rsslimmer",14],
-        ["NVCleanStall","utility.nvcs",20],
         ["CrystalDiskInfo","utility.cdinfo",20],
         ["GUI SCEWIN","utility.guiscewin",20],
-        ["RawAccel","utility.rawaccel",20]
+        ["SoundSwitch","utility.soundswitch",20]
     ],
     "System Tools": [
         ["⭐ Bulk Crap\nUninstaller","utility.bcu",17],

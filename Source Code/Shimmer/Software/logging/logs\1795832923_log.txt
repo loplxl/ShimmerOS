@@ -1,0 +1,11 @@
+2026-11-28 02:28:42,646 - successfully running as admin! :D
+2026-11-28 02:28:42,648 - 0 errors in settings file.
+2026-11-28 02:28:42,648 - Loaded settings:
+{'install_driver_on_complete': 1, 'delete_driver_files_after_debloat': 1, 'peak_os_mode': 0}
+2026-11-28 02:28:42,673 - Running from drive /home/lop/Documents/shimmeros/Source Code
+2026-11-28 02:28:42,673 - Allowing 1250x735
+2026-11-28 02:28:42,676 - Detected CPUs: ['intel']
+2026-11-28 02:28:42,822 - sidebar buttons allowed 45px height
+2026-11-28 02:28:42,949 - Detected GPUs: ['intel', 'nvidia']
+2026-11-28 02:28:43,975 - giving tools frames width 503
+2026-11-28 02:28:48,068 - close srptoplevel

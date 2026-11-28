@@ -146,7 +146,6 @@ def apply(self):
 
         self.varsFrame = ctk.CTkFrame(self.ATRtoplevel, fg_color="#201d26")
 
-
         minresFrame = ctk.CTkFrame(self.varsFrame, fg_color="transparent", width=120)
         minresLabel = ctk.CTkLabel(minresFrame, text="Minimum Resolution")
         minresEntry = ctk.CTkEntry(minresFrame, textvariable=minres, justify="center")
@@ -191,7 +190,7 @@ def apply(self):
 
         threading.Thread(target=heartbeat,args=(self.ATRtoplevel,self.stop), daemon=True).start()
     self.ATRtoplevel.attributes("-topmost", True)
-    self.ATRtoplevel.after(10,lambda: self.ATRtoplevel.attributes("-topmost", False))
+    self.ATRtoplevel.after(10, lambda: self.ATRtoplevel.attributes("-topmost", False))
     
 
 TRES_DIR = r"TimerResolution"

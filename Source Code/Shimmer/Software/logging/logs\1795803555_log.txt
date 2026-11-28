@@ -1,0 +1,17 @@
+2026-11-27 18:19:15,034 - successfully running as admin! :D
+2026-11-27 18:19:15,035 - 0 errors in settings file.
+2026-11-27 18:19:15,035 - Loaded settings:
+{'install_driver_on_complete': 1, 'delete_driver_files_after_debloat': 1, 'peak_os_mode': 0}
+2026-11-27 18:19:15,056 - Running from drive /home/lop/Documents/shimmeros/Source Code
+2026-11-27 18:19:15,056 - Detected CPUs: ['intel']
+2026-11-27 18:19:15,056 - Allowing 1250x735
+2026-11-27 18:19:15,171 - sidebar buttons allowed 45px height
+2026-11-27 18:19:15,206 - Detected GPUs: ['intel', 'nvidia']
+2026-11-27 18:19:15,978 - linux import error for subprocess specifics
+2026-11-27 18:19:15,991 - Searching directories for thread executable ['/home/lop/Documents/shimmeros/Source Code/Shimmer/governor']
+2026-11-27 18:19:15,991 - Found Shimma Nigga Threader location: /home/lop/Documents/shimmeros/Source Code/Shimmer/governor/shimma_nigga_threader.exe
+2026-11-27 18:19:15,996 - Adding USB Latency Analyzer
+2026-11-27 18:19:16,023 - Adding Measure Timer Resolution
+2026-11-27 18:19:16,048 - Adding Activate Windows
+2026-11-27 18:19:16,072 - Adding Shimma Nigga Threader
+2026-11-27 18:19:18,007 - Launching: ['/home/lop/Documents/shimmeros/Source Code/Shimmer/governor/shimma_nigga_threader.exe']

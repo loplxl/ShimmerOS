@@ -1,0 +1,9 @@
+customtkinter
+Pillow
+pyinstaller
+aiohttp
+beautifulsoup4
+requests
+pywin32
+psutil
+wmi

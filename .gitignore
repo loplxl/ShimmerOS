@@ -4,3 +4,4 @@ __pycache__/
 *.spec
 Source\ Code/quickaccess/
 .vscode/
+.git/

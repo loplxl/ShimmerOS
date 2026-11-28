@@ -3,6 +3,9 @@ from utils import resource_path
 from os import listdir,path
 import json
 import importlib
+from PIL import Image
+
+IMAGE_HEIGHT = 180
 
 class toolsPage(ctk.CTkFrame):
     def apply(self,master,module):
@@ -16,7 +19,7 @@ class toolsPage(ctk.CTkFrame):
         self.titleBar = ctk.CTkLabel(self, text="Tools", font=ctk.CTkFont(size=32,weight="bold"), bg_color="#1d1a23", height=50)
         self.titleBar.pack(side="top", fill="x")
 
-        self.toolsFrame = ctk.CTkFrame(self, fg_color="transparent")
+        self.toolsFrame = ctk.CTkScrollableFrame(self, fg_color="transparent")
         self.toolsFrame.pack(side="top", fill="both", expand=True)
         #auto timer res
         
@@ -29,37 +32,68 @@ class toolsPage(ctk.CTkFrame):
                 try:
                     with open(path.join(TOOLS_DIR,dir,"help.json")) as f:
                         helpdata = json.load(f)
-                        Frame = ctk.CTkFrame(self.toolsFrame, width=w, height=220, corner_radius=20)
-                        Frame.pack_propagate(False)
-                        Label = ctk.CTkLabel(Frame, text=dir.replace("_"," ").lstrip("!"), pady=6)
-                        master.shrink(Label,1,helpdata["titlesize"])
-                        Label.configure(font=ctk.CTkFont(size=Label.cget("font").cget("size")-4,weight="bold"))
-                        Label.pack(side="top")
-                        Description = ctk.CTkLabel(Frame, text=helpdata["description"],bg_color="transparent", justify="center")
-                        Description.pack(side="top", pady=(5,10))
-                        master.shrink(Description,w-10,helpdata["descriptionsize"])
-                        BtnContainer = ctk.CTkFrame(Frame, fg_color="transparent", bg_color="transparent")
-                        ApplyBtn = ctk.CTkButton(BtnContainer, text="Apply", font=ctk.CTkFont(size=16), fg_color="#00aa00", hover_color="#006600", width=round(w/4), command=lambda helpdata=helpdata: self.apply(self.master.master,helpdata["toolname"]))
-                        ApplyBtn.grid(row=0, column=0, padx=round(w/9), pady=10)
-                        if helpdata["defaultExists"] == "yes":
-                            DefaultBtn = ctk.CTkButton(BtnContainer, text="Default", font=ctk.CTkFont(size=16) , fg_color="#aa0000", hover_color="#660000", width=round(w/4))
-                            DefaultBtn.configure(command=lambda helpdata=helpdata: self.revert(self.master.master,helpdata["toolname"],DefaultBtn))
-                            DefaultBtn.grid(row=0, column=1, padx=round(w/9), pady=10)
-                        BtnContainer.grid_columnconfigure(0, weight=1)
-                        BtnContainer.pack(side="top")
+                    height = 220
+                    tool_image = None
+                    if "image" in helpdata:
+                        height += IMAGE_HEIGHT + 20 # extra 20 to prevent clipping
+                    Frame = ctk.CTkFrame(self.toolsFrame, width=w, height=height, corner_radius=20)
+                    if "image" in helpdata:
+                        image_path = resource_path(f"assets\\{helpdata['image']}")
+                        image = Image.open(image_path)
+                        img_width, img_height = image.size
+                        #temporary fix
+                        if False and img_width > img_height:
+                            sf = (w - 20) / img_width  # Fit image to the frame width
+                        else:
+                            sf = IMAGE_HEIGHT / img_height  # Fit image to the target height
+                        tool_image = ctk.CTkLabel(
+                            Frame, image=ctk.CTkImage(
+                                dark_image=image,
+                                size=(sf*img_width, sf*img_height)),text="")
+                    Frame.pack_propagate(False)
 
-                        Frame.rowconfigure(0, weight=1)
-                        self.frames.append(Frame)
+                    apply_label = "Apply"
+                    default_label = "Default"
+                    if "btnNames" in helpdata:
+                        apply_label = helpdata["btnNames"][0]
+                        default_label = helpdata["btnNames"][1]
+
+                    BtnContainer = ctk.CTkFrame(Frame, fg_color="transparent", bg_color="transparent")
+                    BtnContainer.pack(side="bottom", pady=(0, 6))
+                    ApplyBtn = ctk.CTkButton(BtnContainer, text=apply_label, font=ctk.CTkFont(size=16), fg_color="#00aa00", hover_color="#006600", width=round(w/4), command=lambda helpdata=helpdata: self.apply(self.master.master,helpdata["toolname"]))
+                    ApplyBtn.grid(row=0, column=0, padx=round(w/9), pady=10)
+                    if helpdata["defaultExists"] == "yes":
+                        DefaultBtn = ctk.CTkButton(BtnContainer, text=default_label, font=ctk.CTkFont(size=16), fg_color="#aa0000", hover_color="#660000", width=round(w/4))
+                        DefaultBtn.configure(command=lambda helpdata=helpdata, btn=DefaultBtn: self.revert(self.master.master,helpdata["toolname"],btn))
+                        DefaultBtn.grid(row=0, column=1, padx=round(w/9), pady=10)
+                    BtnContainer.grid_columnconfigure(0, weight=1)
+
+                    Label = ctk.CTkLabel(Frame, text=dir.replace("_"," ").lstrip("!"), pady=6)
+                    master.shrink(Label,1,helpdata["titlesize"])
+                    Label.configure(font=ctk.CTkFont(size=Label.cget("font").cget("size")-4, weight="bold"))
+                    Label.pack(side="top")
+                    Description = ctk.CTkLabel(Frame, text=helpdata["description"], bg_color="transparent", justify="center")
+                    Description.pack(side="top", pady=(5,10))
+                    master.shrink(Description,w-10,helpdata["descriptionsize"])
+                    if tool_image != None:
+                        tool_image.pack(side="top")
+
+                    Frame.has_image = tool_image is not None
+                    self.frames.append(Frame)
                 except FileNotFoundError:
                     print(f"{dir} has no help.json")
                 except Exception as e:
                     print(f"unexpected error loading {dir} tool\n" + str(e))
-        r=0
-        c=0
-        for frame in self.frames:
+        r = 0
+        c = 0
+        prev = None
+        for frame in sorted(self.frames, key=lambda f: f.has_image):
+            if prev is not None and frame.has_image != prev and c != 0:
+                c = 0
+                r += 1
             frame.grid(row=r, column=c, sticky="nsew", padx=6, pady=6)
+            prev = frame.has_image
             c += 1
             if c > 1:
                 c = 0
                 r += 1
-                

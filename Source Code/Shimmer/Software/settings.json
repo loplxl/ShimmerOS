@@ -1,0 +1,5 @@
+{
+    "install_driver_on_complete": 1,
+    "delete_driver_files_after_debloat": 1,
+    "peak_os_mode": 0
+}

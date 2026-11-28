@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-version = "1.7.0.8"
+version = "1.7.1.1"
 import ctypes
 import sys
+is_linux = False
 admin = False
 #thanks to chr for helping me test this <3 (i planned to make this for like a month)
 try:
@@ -15,6 +16,13 @@ try:
     else:
         print("Running with admin privileges!")
         admin = True
+except AttributeError as e:
+    linux_error = "module 'ctypes' has no attribute 'windll'"
+    if linux_error == e.__str__():
+        print("Detected Linux environment.")
+        is_linux = True
+        from utils import linux_detected
+        linux_detected()
 except Exception as e:
     print(f"error requesting admin perms {e}")
 
@@ -31,17 +39,21 @@ from os import listdir,getcwd,mkdir
 from os.path import isdir,join,exists
 from math import ceil
 from time import time
-
-drive = getcwd()[:2]
-SHIMMERP = join(drive,"/Shimmer/")
-SOFTWAREP = join(SHIMMERP,"Software")
-QA_P = join(SOFTWAREP,"quickaccess")
-TWEAKSP = join(SOFTWAREP,"Tweaks")
-for path in [SHIMMERP, SOFTWAREP, QA_P]:
+print(getcwd())
+# if its a linux environment, put the software directory in the cwd, its 99% of the time gonna be me updating
+drive = getcwd()[:2] if not is_linux else getcwd()
+SHIMMER_DIR = join(drive,"Shimmer/")
+SOFTWARE_DIR = join(SHIMMER_DIR,"Software")
+QA_DIR = join(SOFTWARE_DIR,"quickaccess")
+TWEAKS_DIR = join(SOFTWARE_DIR,"Tweaks")
+for path in [SHIMMER_DIR, SOFTWARE_DIR, QA_DIR]:
     if not exists(path):
+        print(f"Trying to create path {path}...")
         mkdir(path)
+SETTINGS_DIR = join(SOFTWARE_DIR,"settings.json")
+
 createTweaks = False
-if exists(TWEAKSP):
+if exists(TWEAKS_DIR):
     createTweaks = True
 
 class newGUI(ctk.CTk):
@@ -123,7 +135,7 @@ class newGUI(ctk.CTk):
         log("Outdated Shimmer, updating...")
         log("Checking if auto updater is installed...")
         
-        UPD_PATH = join(SOFTWAREP,"ShimmerUpdater.exe")
+        UPD_PATH = join(SOFTWARE_DIR,"ShimmerUpdater.exe")
 
         installed = False
         while not installed:
@@ -167,11 +179,11 @@ class newGUI(ctk.CTk):
             log(f"Terminating {process}")
             process.terminate()
         gui.destroy()
-        ctypes.windll.shell32.ShellExecuteW(None,"open","cmd.exe",f'/k "{UPD_PATH}"',SOFTWAREP,1)
+        ctypes.windll.shell32.ShellExecuteW(None,"open","cmd.exe",f'/k "{UPD_PATH}"',SOFTWARE_DIR,1)
         sys.exit(0)
 
     def loadTweaks(self):
-        self.basepath = TWEAKSP
+        self.basepath = TWEAKS_DIR
         self.dirs = sorted([d for d in listdir(self.basepath) if isdir(join(self.basepath,d))],key=str.casefold)
 
     @cache
@@ -198,11 +210,11 @@ class newGUI(ctk.CTk):
         return s
 
     def __init__(self):
-        
+        self.is_linux = is_linux
         from logger.logger import ConsoleLogger
-        self.logger = ConsoleLogger(master=self)
+        self.logger = ConsoleLogger(master=self, linux_flag=is_linux, drive=drive)
         super().__init__(fg_color="#201d26")
-        if not admin:
+        if not admin and not is_linux:
             print("failed to run as admin, ask chr in shimmer discord for help")
             warningTL = ctk.CTkToplevel(self)
             warningTL.title("permissions error")
@@ -217,7 +229,7 @@ class newGUI(ctk.CTk):
         
         global settingsPage
         from pages.settingsPage import settingsPage
-        settingsPage.setupSettings(settingsPage,self)
+        settingsPage.setupSettings(settingsPage, self, SETTINGS_DIR)
         from pages.tweaksPage import getCPUMans,getGPUMans
         threading.Thread(target=getGPUMans,args=(self,),daemon=True).start()
         threading.Thread(target=getCPUMans,args=(self,),daemon=True).start()
@@ -342,7 +354,7 @@ class newGUI(ctk.CTk):
                 child.grid_forget()
 
             # show quickaccess page
-            self.main_area.page = quickaccessPage(master=self)
+            self.main_area.page = quickaccessPage(QA_DIR, SHIMMER_DIR, master=self)
             self.main_area.page.grid(row=0,column=1,sticky="nsew")
 
     def customizePage_init(self):

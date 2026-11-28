@@ -1,0 +1,14 @@
+2026-11-27 17:55:55,297 - successfully running as admin! :D
+2026-11-27 17:55:55,298 - 0 errors in settings file.
+2026-11-27 17:55:55,298 - Loaded settings:
+{'install_driver_on_complete': 1, 'delete_driver_files_after_debloat': 1, 'peak_os_mode': 0}
+2026-11-27 17:55:55,316 - Running from drive /home/lop/Documents/shimmeros/Source Code
+2026-11-27 17:55:55,317 - Detected CPUs: ['intel', 'intel', 'intel', 'intel', 'intel', 'intel', 'intel', 'intel']
+2026-11-27 17:55:55,317 - Allowing 1250x735
+2026-11-27 17:55:55,428 - sidebar buttons allowed 45px height
+2026-11-27 17:55:55,467 - Detected GPUs: ['intel', 'nvidia']
+2026-11-27 17:55:56,675 - linux import error for subprocess specifics
+2026-11-27 17:55:56,693 - Adding USB Latency Analyzer
+2026-11-27 17:55:56,721 - Adding Measure Timer Resolution
+2026-11-27 17:55:56,748 - Adding Activate Windows
+2026-11-27 17:55:59,894 - Launching: ['/h/Shimmer/Software/_internal/TimerResolution/MeasureSleep.exe']

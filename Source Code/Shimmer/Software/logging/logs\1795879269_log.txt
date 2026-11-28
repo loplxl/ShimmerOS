@@ -1,0 +1,15 @@
+2026-11-28 15:21:09,545 - successfully running as admin! :D
+2026-11-28 15:21:09,547 - 0 errors in settings file.
+2026-11-28 15:21:09,548 - Loaded settings:
+{'install_driver_on_complete': 1, 'delete_driver_files_after_debloat': 1, 'peak_os_mode': 0}
+2026-11-28 15:21:09,617 - Running from drive /home/lop/Documents/shimmeros/Source Code
+2026-11-28 15:21:09,617 - Allowing 1250x735
+2026-11-28 15:21:09,619 - Detected CPUs: ['intel']
+2026-11-28 15:21:09,826 - sidebar buttons allowed 45px height
+2026-11-28 15:21:09,911 - Detected GPUs: ['intel', 'nvidia']
+2026-11-28 15:21:10,611 - giving tools frames width 503
+2026-11-28 15:21:11,752 - Trying to kill shimmer rich presence
+2026-11-28 15:21:11,761 - Killed 18013
+2026-11-28 15:21:12,457 - Trying to kill shimmer rich presence
+2026-11-28 15:21:12,467 - Creating new SRPtoplevel
+2026-11-28 15:21:13,248 - Resolved rich presence executable to be at </home/lop/Documents/shimmeros/Source Code/executables/shimmer_rich_presence>

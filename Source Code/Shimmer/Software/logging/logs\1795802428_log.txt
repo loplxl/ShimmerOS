@@ -1,0 +1,14 @@
+2026-11-27 18:00:28,575 - successfully running as admin! :D
+2026-11-27 18:00:28,577 - 0 errors in settings file.
+2026-11-27 18:00:28,577 - Loaded settings:
+{'install_driver_on_complete': 1, 'delete_driver_files_after_debloat': 1, 'peak_os_mode': 0}
+2026-11-27 18:00:28,599 - Running from drive /home/lop/Documents/shimmeros/Source Code
+2026-11-27 18:00:28,600 - Allowing 1250x735
+2026-11-27 18:00:28,601 - Detected CPUs: ['intel', 'intel', 'intel', 'intel', 'intel', 'intel', 'intel', 'intel']
+2026-11-27 18:00:28,728 - sidebar buttons allowed 45px height
+2026-11-27 18:00:28,860 - Detected GPUs: ['intel', 'nvidia']
+2026-11-27 18:00:29,976 - linux import error for subprocess specifics
+2026-11-27 18:00:29,989 - ['logging', 'settings.json', 'quickaccess']
+2026-11-27 18:00:29,993 - Adding USB Latency Analyzer
+2026-11-27 18:00:30,019 - Adding Measure Timer Resolution
+2026-11-27 18:00:30,044 - Adding Activate Windows

@@ -1,0 +1,21 @@
+2026-11-27 17:48:03,774 - failed to run as admin, ask chr in shimmer discord for help
+2026-11-27 17:48:03,801 - 0 errors in settings file.
+2026-11-27 17:48:03,801 - Loaded settings:
+{'install_driver_on_complete': 1, 'delete_driver_files_after_debloat': 1, 'peak_os_mode': 0}
+2026-11-27 17:48:03,821 - Running from drive /home/lop/Documents/shimmeros/Source Code
+2026-11-27 17:48:03,821 - Allowing 1250x735
+2026-11-27 17:48:03,821 - Detected CPUs: ['intel', 'intel', 'intel', 'intel', 'intel', 'intel', 'intel', 'intel']
+2026-11-27 17:48:03,832 - resolving path for assets\options.png
+2026-11-27 17:48:03,832 - True
+2026-11-27 17:48:03,909 - resolving path for assets\icon.png
+2026-11-27 17:48:03,909 - True
+2026-11-27 17:48:03,920 - sidebar buttons allowed 45px height
+2026-11-27 17:48:04,089 - Detected GPUs: ['intel', 'nvidia']
+2026-11-27 17:48:08,273 - resolving path for dependencies\cacert.pem
+2026-11-27 17:48:08,273 - True
+2026-11-27 17:48:08,287 - initialising downloads
+2026-11-27 17:48:08,344 - allowing download width of 232
+2026-11-27 17:48:10,116 - 1.8530529 seconds to load downloads page
+2026-11-27 17:48:11,106 - resolving path for tools\
+2026-11-27 17:48:11,106 - True
+2026-11-27 17:48:11,106 - giving tools frames width 503
