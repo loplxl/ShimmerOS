@@ -130,7 +130,7 @@ def submit(self, details, state, button, btn):
         json.dump(json_formatted, f, indent=4)
     rp_exe_path = get_rp_exe_path()
     print(f"Running: <{rp_exe_path}>")
-    utils.launch_detached(rp_exe_path)
+    utils.launch_detached(f"rp_exe_path", cwd=str(rp_exe_path.parent))
     utils.add_to_startup(rp_exe_path)
     btn.configure(text = "Success!")
     btn.master.after(3000, lambda: btn.configure(text="Confirm and start"))
