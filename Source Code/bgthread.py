@@ -8,6 +8,9 @@ def start_bgthread(self):
 
 async def thread_func(self):
     update_available = await utils.check_update_available(self, print)
+    if update_available == 3:
+        self.sb.updateButton.configure(text="Dev build?")
+        return
     if update_available == 2:
         self.sb.updateButton.configure(text="Offline mode")
         self.offline_mode = True

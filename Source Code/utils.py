@@ -30,6 +30,9 @@ async def check_update_available(self, log_func):
                 resp2.raise_for_status()
                 jsonresp2 = await resp2.json()
                 status[1] = jsonresp2["updated_at"]
+    except aiohttp.client_exceptions.ClientResponseError as e:
+        log_func("Client response error, assuming development build")
+        return 3
     except aiohttp.client_exceptions.ClientConnectorDNSError as e:
         log_func(f"{type(e).__name__} -> Assuming offline")
         return 2 # 2 indicates offline
