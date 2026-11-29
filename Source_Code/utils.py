@@ -140,7 +140,7 @@ def launch_detached(args, cwd=None):
         "stderr": subprocess.DEVNULL,
         "close_fds": True,
     }
-    if sys.platform == "win32":
+    if not is_linux:
         kwargs["creationflags"] = (
             subprocess.DETACHED_PROCESS
             | subprocess.CREATE_NEW_PROCESS_GROUP
