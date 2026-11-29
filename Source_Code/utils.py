@@ -140,6 +140,7 @@ def launch_detached(args, cwd=None):
         "stderr": subprocess.DEVNULL,
         "close_fds": True,
     }
+
     if not is_linux:
         kwargs["creationflags"] = (
             subprocess.DETACHED_PROCESS
@@ -149,7 +150,11 @@ def launch_detached(args, cwd=None):
     else:
         kwargs["start_new_session"] = True
 
-    return subprocess.Popen(args, **kwargs)
+    try:
+        return subprocess.Popen(args, **kwargs)
+    except Exception as e:
+        print(f"Failed to launch process {args!r}: {e}", file=sys.stderr, flush=True)
+        raise
 def resource_path(relative_path):
     if is_linux:
         relative_path = relative_path.replace("\\", '/')
