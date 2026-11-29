@@ -262,7 +262,7 @@ class newGUI(ctk.CTk):
             if self.settings["peak_os_mode"]:
                 self.title("Peak")
             else:
-                self.title("Shimmer")
+                self.title(f"Shimmer v{utils.version.__str__()}")
         except Exception:
             self.title("Shimmer")
         self.cachedFrames = {
