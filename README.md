@@ -8,12 +8,12 @@
     max-width: 100%;
   ">
     <img
-      src="Source Code/assets/icon.png"
+      src="Source_Code/assets/icon.png"
       alt="Shimmer OS Icon"
       style="max-width: 256px; width: 25%; height: auto;"
     />
     <img
-      src="Source Code/assets/options.png"
+      src="Source_Code/assets/options.png"
       alt="Shimmer OS Banner"
       style="max-width: 600px; width: 70%; height: auto;"
     />
