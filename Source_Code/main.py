@@ -50,7 +50,7 @@ from math import ceil
 from time import time
 # if its a linux environment, put the software directory in tmp folder, its 99% of the time gonna be me updating
 if not is_linux:
-    drive = getcwd()[:2]
+    drive = getcwd()[:2] + "\\"
     SHIMMER_DIR = join(drive,"/Shimmer/")
     SOFTWARE_DIR = join(SHIMMER_DIR,"Software")
     QA_DIR = join(SOFTWARE_DIR,"quickaccess")
