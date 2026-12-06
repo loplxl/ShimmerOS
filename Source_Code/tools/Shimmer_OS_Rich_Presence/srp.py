@@ -115,7 +115,16 @@ def apply(self):
     self.SRPtoplevel.after(10, lambda: self.SRPtoplevel.attributes("-topmost", False))
 
 def submit(self, details, state, button, btn):
-    default(self, None)
+    if platform.startswith("win"):
+        subprocess.run(
+            ["taskkill", "/f", "/im", "shimmer_rich_presence.exe"],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=subprocess.CREATE_NO_WINDOW,
+            check=False,
+            timeout=15
+        )
     details.set(details.get()[:128])
     state.set(state.get()[:128])
     button.set(button.get()[:32])
