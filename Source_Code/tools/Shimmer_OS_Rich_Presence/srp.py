@@ -96,7 +96,7 @@ def apply(self):
         buttonEntry.pack(fill="x")
         buttonFrame.grid(row=2, column=0, sticky="ew", padx=10, pady=5)
 
-        warningLabel = ctk.CTkLabel(self.srpVarFrame, text="Please note that Discord does not let you view your own status.\nIf you use the rich presence, you may need to check on an alt or ask a friend to see it.")
+        warningLabel = ctk.CTkLabel(self.srpVarFrame, text="Please note that Discord does not let you view your own button on the status.\nIf you use the rich presence, you may need to check on an alt or ask a friend to see it.")
         warningLabel.grid(row = 3, column = 0, sticky = "ew", padx = 10, pady = 8)
 
         submitButton = ctk.CTkButton(
