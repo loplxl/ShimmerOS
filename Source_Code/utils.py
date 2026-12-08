@@ -1,6 +1,6 @@
 from version_parsing.Version import Version
 global version
-version = Version("1.7.1.3")
+version = Version("1.7.1.4")
 global criticals_url
 criticals_url = "https://raw.githubusercontent.com/loplxl/ShimmerOS/refs/heads/main/criticals.json"
 

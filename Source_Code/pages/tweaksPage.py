@@ -219,7 +219,7 @@ class tweaksPage(ctk.CTkFrame):
             requirementNotMet = False
             if requirement == "nsudo" and not exists(join(SOFTWARE_DIR,"quickaccess","NSudo.exe")):
                 requirementNotMet = True
-            print(f"Passed requirements, creating frame for {directory}")
+            print(f"Creating frame for {directory}")
             localFrame = ctk.CTkFrame(self.dirbar)
             localFrame.nameLabel = ctk.CTkLabel(localFrame, text=name, font=ctk.CTkFont(size=24))
             localFrame.nameLabel.pack(side="left", padx=[10,0], pady=10)
@@ -258,11 +258,11 @@ class tweaksPage(ctk.CTkFrame):
             descFrame.grid(row=r, column=1, sticky="nsew", padx=3, pady=6)
             if not requirementNotMet:
                 master.shrink(localFrame.nameLabel, max(1,round((master.width/1250*1030-141)/2) - 116), 30)
+                self.name_to_switch[name] = localFrame.switch
             else:
                 master.shrink(localFrame.nameLabel, max(1,round((master.width/1250*1030)/2)-75), 30)
-            r += 1
             print(f"Frame created for {directory}")
-            self.name_to_switch[name] = localFrame.switch
+            r += 1
     def __init__(self, master):
 
         super().__init__(master=master.main_area, fg_color="transparent")
